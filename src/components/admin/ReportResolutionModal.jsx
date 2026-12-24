@@ -54,7 +54,7 @@ export default function ReportResolutionModal({ report, user, isOpen, onClose, o
       }
 
       // Create notification if action was taken
-      if (action === "block") {
+      if (action === "block" && user?.id) {
         await base44.entities.Notification.create({
           user_id: user.id,
           type: "report_action",

@@ -51,24 +51,6 @@ export default function ReportedUsersTab() {
     }
   };
 
-  const handleDeleteUser = async (report) => {
-    if (!confirm("Are you sure you want to delete this user? This action is irreversible."))
-      return;
-
-    setDeletingUser(report.id);
-    try {
-      // Delete user account (note: may not be directly supported by API; adjust as needed)
-      // For now, we'll just mark the report as resolved
-      await handleResolve(report.id);
-      alert("User account deletion handled. Report marked as resolved.");
-    } catch (error) {
-      alert("Failed to delete user account. Please try again.");
-      console.error("Error deleting user:", error);
-    } finally {
-      setDeletingUser(null);
-    }
-  };
-
   const filteredReports = showResolved ? reports : reports.filter(r => r.status === "pending");
 
   if (isLoading) {
@@ -172,6 +154,14 @@ export default function ReportedUsersTab() {
           </p>
         </div>
       )}
+
+      <ReportResolutionModal
+        report={resolvingReport}
+        user={usersMap[resolvingReport?.reported_user_id]}
+        isOpen={!!resolvingReport}
+        onClose={() => setResolvingReport(null)}
+        onResolve={loadReportsAndData}
+      />
     </div>
   );
 }
