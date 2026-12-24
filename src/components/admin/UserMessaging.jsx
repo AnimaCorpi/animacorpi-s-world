@@ -125,13 +125,18 @@ export default function UserMessaging() {
     for (const user of recipients) {
       try {
         if (messageForm.sendNotification) {
-          await base44.entities.Notification.create({
+          const created = await base44.entities.Notification.create({
             user_id: user.id,
             type: "admin_message",
             title: messageForm.subject,
             message: messageForm.message,
-            action_url: `/AdminMessage?subject=${encodeURIComponent(messageForm.subject)}&message=${encodeURIComponent(messageForm.message)}`,
           });
+          // Link straight to this message so it opens in the reader view
+          if (created?.id) {
+            await base44.entities.Notification.update(created.id, {
+              action_url: `/AdminMessage?id=${created.id}`
+            });
+          }
         }
 
         const emailAddress = user.notification_email || user.email;

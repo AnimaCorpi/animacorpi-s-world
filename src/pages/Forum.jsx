@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useUser } from "../components/UserContext";
+import { getActiveBlocks } from "@/lib/moderation";
 
 export default function Forum() {
   const user = useUser();
@@ -42,6 +43,7 @@ export default function Forum() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [allTags, setAllTags] = useState([]);
+  const [blocks, setBlocks] = useState({ forumBlocked: false, forumUntil: null });
 
   // Derived state - no separate auth fetch needed, user comes from Layout context
   const needsRegistration = user && (!user.username || !user.birthdate);
@@ -77,6 +79,11 @@ export default function Forum() {
   useEffect(() => {
     filterThreads();
   }, [threads, searchTerm, selectedTag, showNSFW, user]);
+
+  // Load any active posting restrictions for this user
+  useEffect(() => {
+    if (user?.id) getActiveBlocks(user.id).then(setBlocks);
+  }, [user?.id]);
 
   const loadData = async () => {
     try {
@@ -182,6 +189,8 @@ export default function Forum() {
       base44.auth.redirectToLogin();
     } else if (needsRegistration) {
       window.location.href = createPageUrl("Registration");
+    } else if (blocks.forumBlocked) {
+      alert(`You are blocked from forum activity until ${format(new Date(blocks.forumUntil), "MMM d, yyyy")}.`);
     } else {
       setShowCreateForm(true);
     }

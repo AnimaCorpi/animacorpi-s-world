@@ -8,12 +8,15 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, BookOpen, PlayCircle, CheckCircle, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { canViewNSFW } from "@/lib/nsfw";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function ChapterList() {
   const urlParams = new URLSearchParams(window.location.search);
   const bookId = urlParams.get('bookid');
 
   const [user, setUser] = useState(null);
+  const { user: authUser } = useAuth();
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -80,6 +83,22 @@ export default function ChapterList() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <p className="text-xl text-gray-600 mb-4">Book not found.</p>
+          <Link to={createPageUrl("Stories")}>
+            <Button>Back to Stories</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (book.is_nsfw && !canViewNSFW(authUser)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="text-center max-w-md">
+          <p className="text-xl font-semibold text-gray-800 dark:text-foreground mb-2">Age Restricted Content</p>
+          <p className="text-gray-600 dark:text-muted-foreground mb-4">
+            This story is marked as NSFW and is only available to users 18 and over.
+          </p>
           <Link to={createPageUrl("Stories")}>
             <Button>Back to Stories</Button>
           </Link>

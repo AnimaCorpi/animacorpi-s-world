@@ -9,9 +9,12 @@ import { ChevronLeft, ChevronRight, BookOpen, List } from "lucide-react";
 import ReactionButton from "../components/ReactionButton";
 import { throttle } from "lodash";
 import { MainRefContext } from "@/lib/MainRefContext";
+import { canViewNSFW } from "@/lib/nsfw";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Reader() {
   const mainRef = useContext(MainRefContext);
+  const { user: authUser } = useAuth();
   const [book, setBook] = useState(null);
   const [chapters, setChapters] = useState([]);
   const [currentChapter, setCurrentChapter] = useState(null);
@@ -306,6 +309,22 @@ export default function Reader() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <p className="text-xl text-gray-600 mb-4">Book or chapter not found.</p>
+          <Link to={createPageUrl("Stories")}>
+            <Button>Back to Stories</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (book.is_nsfw && !canViewNSFW(authUser)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="text-center max-w-md">
+          <p className="text-xl font-semibold text-gray-800 dark:text-foreground mb-2">Age Restricted Content</p>
+          <p className="text-gray-600 dark:text-muted-foreground mb-4">
+            This story is marked as NSFW and is only available to users 18 and over.
+          </p>
           <Link to={createPageUrl("Stories")}>
             <Button>Back to Stories</Button>
           </Link>

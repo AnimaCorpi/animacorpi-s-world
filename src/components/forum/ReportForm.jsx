@@ -14,7 +14,12 @@ export default function ReportForm({ itemId, itemType, user, onSuccess, onCancel
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
+    if (!user) {
+      setError("Please sign in to submit a report.");
+      return;
+    }
+
     if (!reason.trim()) {
       setError("Please provide a reason for reporting this content.");
       return;

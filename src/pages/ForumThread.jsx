@@ -27,6 +27,7 @@ import UserAvatar from "../components/UserAvatar";
 import KarmaBadge from "../components/KarmaBadge";
 import GifPicker from "../components/GifPicker";
 import { getUserAvatars } from "@/functions/getUserAvatars";
+import { getActiveBlocks } from "@/lib/moderation";
 
 export default function ForumThreadPage() {
   const [thread, setThread] = useState(null);
@@ -43,6 +44,7 @@ export default function ForumThreadPage() {
   const [avatarMap, setAvatarMap] = useState({});
   const [commentGif, setCommentGif] = useState("");
   const [showGifPicker, setShowGifPicker] = useState(false);
+  const [blocks, setBlocks] = useState({ forumBlocked: false, forumUntil: null });
 
 
   useEffect(() => {
@@ -98,6 +100,7 @@ export default function ForumThreadPage() {
               setUser({ ...userData, needsRegistration: true });
             } else {
               setUser(userData);
+              setBlocks(await getActiveBlocks(userData.id));
               const existing = await base44.entities.ForumBookmark.filter({ user_id: userData.id, thread_id: threadId });
               if (existing.length > 0) {
                 setIsBookmarked(true);
@@ -254,8 +257,8 @@ export default function ForumThreadPage() {
   if (showReportForm) {
     return (
       <ReportForm
-        type={showReportForm.type}
-        id={showReportForm.id}
+        itemType={showReportForm.type}
+        itemId={showReportForm.id}
         user={user}
         onSuccess={() => setShowReportForm(null)}
         onCancel={() => setShowReportForm(null)}
@@ -379,7 +382,13 @@ export default function ForumThreadPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            {user && !user.needsRegistration && !thread.locked ? (
+            {user && !user.needsRegistration && blocks.forumBlocked ? (
+              <div className="text-center py-8 bg-red-50 dark:bg-red-950/30 rounded-lg">
+                <p className="text-red-700 dark:text-red-300">
+                  You are blocked from forum activity until {format(new Date(blocks.forumUntil), "MMM d, yyyy")}.
+                </p>
+              </div>
+            ) : user && !user.needsRegistration && !thread.locked ? (
               <form onSubmit={handleSubmitComment} className="mb-6">
                 <div className="mb-4">
                   {replyingTo && (

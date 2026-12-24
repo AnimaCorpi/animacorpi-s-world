@@ -14,6 +14,7 @@ import GifPicker from "../components/GifPicker";
 import { getUserAvatars } from "@/functions/getUserAvatars";
 import { deletePostComment } from "@/functions/deletePostComment";
 import { format } from "date-fns";
+import { getActiveBlocks } from "@/lib/moderation";
 
 export default function PostPage() {
   const [post, setPost] = useState(null);
@@ -29,6 +30,7 @@ export default function PostPage() {
   const [avatarMap, setAvatarMap] = useState({});
   const [commentGif, setCommentGif] = useState("");
   const [showGifPicker, setShowGifPicker] = useState(false);
+  const [blocks, setBlocks] = useState({ postsBlocked: false, postsUntil: null });
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -93,6 +95,7 @@ export default function PostPage() {
         if (isAuthenticated) {
           const userData = await base44.auth.me();
           setUser(userData);
+          setBlocks(await getActiveBlocks(userData.id));
           // Check if user has favorited this post
           const favs = await base44.entities.PostFavorite.filter({ post_id: postId, user_id: userData.id });
           if (favs.length > 0) {
@@ -334,7 +337,13 @@ export default function PostPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            {user && user.username ? (
+            {user && user.username && blocks.postsBlocked ? (
+              <div className="text-center mb-8 p-4 bg-red-50 dark:bg-red-950/30 rounded-lg">
+                <p className="text-red-700 dark:text-red-300">
+                  You are blocked from commenting until {format(new Date(blocks.postsUntil), "MMM d, yyyy")}.
+                </p>
+              </div>
+            ) : user && user.username ? (
               <form onSubmit={handleCommentSubmit} className="space-y-4 mb-8">
                 <Textarea
                   value={newComment}

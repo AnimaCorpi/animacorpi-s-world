@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Calendar, Search as SearchIcon, ArrowRight, MessageSquare, BookOpen, PenTool } from "lucide-react";
 import { format } from "date-fns";
+import { filterNSFW } from "@/lib/nsfw";
+import { useAuth } from "@/lib/AuthContext";
 
 const stripHtml = (html) => (html || "").replace(/<[^>]*>/g, "");
 
@@ -18,6 +20,7 @@ const categoryMeta = {
 export default function Search() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [inputValue, setInputValue] = useState("");
   const [query, setQuery] = useState("");
   const [posts, setPosts] = useState([]);
@@ -39,7 +42,7 @@ export default function Search() {
       return;
     }
     runSearch(query.trim());
-  }, [query]);
+  }, [query, user]);
 
   const runSearch = async (q) => {
     setIsLoading(true);
@@ -56,16 +59,16 @@ export default function Search() {
       p.tags?.some(t => t.toLowerCase().includes(lower))
     ));
 
-    setThreads(allThreads.filter(t =>
+    setThreads(filterNSFW(allThreads.filter(t =>
       t.title?.toLowerCase().includes(lower) ||
       stripHtml(t.content).toLowerCase().includes(lower) ||
       t.tags?.some(tag => tag.toLowerCase().includes(lower))
-    ));
+    ), user));
 
-    setBooks(allBooks.filter(b =>
+    setBooks(filterNSFW(allBooks.filter(b =>
       b.title?.toLowerCase().includes(lower) ||
       b.description?.toLowerCase().includes(lower)
-    ));
+    ), user));
 
     setIsLoading(false);
   };
@@ -210,7 +213,7 @@ export default function Search() {
                 </div>
                 <div className="space-y-3">
                   {books.map(book => (
-                    <Link key={book.id} to={createPageUrl(`BookDetail?id=${book.id}`)} className="flex items-start gap-4 p-4 rounded-xl border border-border bg-card hover:border-blue-300 dark:hover:border-blue-700 transition-colors group">
+                    <Link key={book.id} to={createPageUrl(`ChapterList?bookid=${book.id}`)} className="flex items-start gap-4 p-4 rounded-xl border border-border bg-card hover:border-blue-300 dark:hover:border-blue-700 transition-colors group">
                       {book.cover_image_url ? (
                         <img src={book.cover_image_url} alt={book.title} className="w-14 h-20 rounded-lg object-cover shrink-0 hidden sm:block" />
                       ) : (

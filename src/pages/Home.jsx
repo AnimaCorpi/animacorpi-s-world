@@ -8,8 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import PullToRefresh from "@/components/PullToRefresh";
+import { filterNSFW } from "@/lib/nsfw";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Home() {
+  const { user } = useAuth();
   const [posts, setPosts] = useState([]);
   const [filteredPosts, setFilteredPosts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -118,6 +121,7 @@ export default function Home() {
   { value: "artwork", label: "🎨 Artwork" },
   { value: "photography", label: "📸 Photography" }];
 
+  const visibleThreads = filterNSFW(activeThreads, user);
 
   return (
     <PullToRefresh onRefresh={loadData}>
@@ -268,7 +272,7 @@ export default function Home() {
       </section>
 
       {/* Active Threads */}
-      {activeThreads.length > 0 && (
+      {visibleThreads.length > 0 && (
         <section className="py-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center justify-between mb-6">
@@ -281,7 +285,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="space-y-3">
-              {activeThreads.map((thread) => (
+              {visibleThreads.map((thread) => (
                 <Link key={thread.id} to={createPageUrl(`ForumThread?id=${thread.id}`)}>
                   <div className="bg-white/70 dark:bg-card/70 backdrop-blur-sm rounded-xl border border-purple-100 dark:border-border p-4 hover:border-purple-300 dark:hover:border-purple-700 transition-all flex items-start gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center shrink-0">

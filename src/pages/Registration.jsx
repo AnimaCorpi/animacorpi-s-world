@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { UserPlus, Calendar, User as UserIcon } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import { notifyNewRegistration } from "@/functions/notifyNewRegistration";
 
 export default function Registration() {
   const [user, setUser] = useState(null);
@@ -106,17 +107,12 @@ Your username: ${formData.username}
 Visit your account: ${window.location.origin}`
           });
 
-          const admins = await base44.entities.User.filter({ role: 'admin' });
-          for (const admin of admins) {
-            await base44.entities.Notification.create({
-              user_id: admin.id,
-              type: "admin_message",
-              title: "New User Registration",
-              message: `${formData.first_name} ${formData.last_name || ''} (@${formData.username.toLowerCase()}) has joined. Age: ${age}`,
-              related_id: user.id,
-              action_url: `/Admin`
-            });
-          }
+          await notifyNewRegistration({
+            firstName: formData.first_name,
+            lastName: formData.last_name,
+            username: formData.username.toLowerCase(),
+            age
+          });
         } catch (notificationError) {
           console.error("Error sending notifications, but registration was successful:", notificationError);
         }

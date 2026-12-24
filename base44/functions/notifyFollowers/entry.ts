@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
 
       notifTitle = `New chapter: ${data.title}`;
       notifMessage = `A new chapter was added to "${book.title}"`;
-      actionUrl = `/Reader?bookId=${data.book_id}&chapterId=${data.id}`;
+      actionUrl = `/Reader?bookid=${data.book_id}&chapterid=${data.id}`;
       notifType = 'chapter_update';
 
     } else {

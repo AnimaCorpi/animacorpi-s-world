@@ -13,7 +13,8 @@
         "forum_reply",
         "admin_message",
         "story_update",
-        "post_reaction"
+        "post_reaction",
+        "report_action"
       ],
       "description": "Type of notification"
     },

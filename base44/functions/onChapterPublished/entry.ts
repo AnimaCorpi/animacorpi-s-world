@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
         title: `New chapter in "${book.title}"`,
         message: `Chapter "${chapterTitle}" has just been published!`,
         related_id: bookId,
-        action_url: `/ChapterList?bookId=${bookId}`,
+        action_url: `/ChapterList?bookid=${bookId}`,
         read: false
       })
     ));

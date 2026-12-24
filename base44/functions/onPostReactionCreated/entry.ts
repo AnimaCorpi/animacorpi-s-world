@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
     }
 
     // Find the post author's user record
-    const authors = await base44.asServiceRole.entities.User.filter({ id: post.created_by });
+    const authors = await base44.asServiceRole.entities.User.filter({ email: post.created_by });
     if (!authors.length) return Response.json({ skipped: true, reason: 'author not found' });
     const author = authors[0];
 
