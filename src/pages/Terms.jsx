@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { SiteSettings } from "@/entities/SiteSettings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText } from "lucide-react";
+import MarkdownContent from "@/components/MarkdownContent";
 
 export default function Terms() {
   const [content, setContent] = useState("");
@@ -30,10 +31,10 @@ export default function Terms() {
     return `# Terms of Service
 
 ## Acceptance of Terms
-By accessing and using Anamaria's World, you accept and agree to be bound by the terms and provision of this agreement.
+By accessing and using AnimaCorpi's World, you accept and agree to be bound by the terms and provision of this agreement.
 
 ## Use License
-Permission is granted to temporarily access Anamaria's World for personal, non-commercial transitory viewing only.
+Permission is granted to temporarily access AnimaCorpi's World for personal, non-commercial transitory viewing only.
 
 ## User Content
 You are responsible for any content you post. Content must not be offensive, illegal, or infringe on others' rights.
@@ -84,9 +85,9 @@ Last updated: ${new Date().toLocaleDateString()}`;
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div 
-              className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br>').replace(/# /g, '<h1>').replace(/## /g, '<h2>') }}
+            <MarkdownContent
+              content={content}
+              className="rich-text max-w-none text-gray-700 dark:text-muted-foreground"
             />
           </CardContent>
         </Card>

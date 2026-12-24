@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { SiteSettings } from "@/entities/SiteSettings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users } from "lucide-react";
+import MarkdownContent from "@/components/MarkdownContent";
 
 export default function Guidelines() {
   const [content, setContent] = useState("");
@@ -30,7 +31,7 @@ export default function Guidelines() {
     return `# Community Guidelines
 
 ## Welcome to Our Creative Community
-These guidelines help ensure Anamaria's World remains a welcoming, creative, and respectful space for everyone.
+These guidelines help ensure AnimaCorpi's World remains a welcoming, creative, and respectful space for everyone.
 
 ## Be Respectful
 - Treat all members with kindness and respect
@@ -111,9 +112,9 @@ Last updated: ${new Date().toLocaleDateString()}`;
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div 
-              className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br>').replace(/# /g, '<h1>').replace(/## /g, '<h2>') }}
+            <MarkdownContent
+              content={content}
+              className="rich-text max-w-none text-gray-700 dark:text-muted-foreground"
             />
           </CardContent>
         </Card>

@@ -11,6 +11,7 @@ import ReactionButton from "../components/ReactionButton";
 import UserAvatar from "../components/UserAvatar";
 import KarmaBadge from "../components/KarmaBadge";
 import GifPicker from "../components/GifPicker";
+import RichText from "@/components/RichText";
 import { getUserAvatars } from "@/functions/getUserAvatars";
 import { deletePostComment } from "@/functions/deletePostComment";
 import { format } from "date-fns";
@@ -277,9 +278,9 @@ export default function PostPage() {
             )}
           </CardHeader>
           <CardContent>
-            <div 
-              className="prose dark:prose-invert max-w-none text-lg text-gray-700 dark:text-foreground leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+            <RichText
+              content={post.content}
+              className="rich-text max-w-none text-lg text-gray-700 dark:text-foreground leading-relaxed"
             />
             
             {/* Reactions */}

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ChevronLeft, ChevronRight, BookOpen, List } from "lucide-react";
 import ReactionButton from "../components/ReactionButton";
+import RichText from "@/components/RichText";
 import { throttle } from "lodash";
 import { MainRefContext } from "@/lib/MainRefContext";
 
@@ -369,19 +370,19 @@ export default function Reader() {
           </div>
         )}
 
-        <div 
-          className={`prose prose-lg max-w-none prose-headings:font-bold prose-p:leading-relaxed prose-a:text-purple-600 prose-strong:font-bold ${
+        <RichText
+          content={currentChapter.content}
+          className={`rich-text max-w-none text-lg leading-relaxed ${
             readingMode === 'light'
-              ? 'dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-foreground prose-p:text-gray-700 dark:prose-p:text-foreground prose-strong:text-gray-900 dark:prose-strong:text-foreground bg-white dark:bg-background'
+              ? 'bg-white dark:bg-background text-gray-800 dark:text-foreground'
               : readingMode === 'sepia'
-              ? 'bg-yellow-50 text-yellow-900 prose-headings:text-yellow-900 prose-p:text-yellow-900'
-              : 'bg-gray-900 text-gray-100 prose-headings:text-gray-100 prose-p:text-gray-100 prose-strong:text-gray-100 prose-a:text-purple-400'
+              ? 'bg-yellow-50 text-yellow-900'
+              : 'bg-gray-900 text-gray-100'
           } p-6 rounded-lg`}
           style={{
             backgroundColor: readingMode === 'light' ? undefined : readingMode === 'sepia' ? '#fef3c7' : '#111827',
             color: readingMode === 'light' ? undefined : readingMode === 'sepia' ? '#78350f' : '#f3f4f6'
           }}
-          dangerouslySetInnerHTML={{ __html: currentChapter.content }}
         />
 
 

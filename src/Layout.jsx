@@ -32,9 +32,9 @@ export default function Layout({ children, currentPageName }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const [siteName, setSiteName] = useState("Anamaria's World");
+  const [siteName, setSiteName] = useState("AnimaCorpi's World");
   const [footerSettings, setFooterSettings] = useState({
-    footer_text: "© 2024 Anamaria's World. A space for creativity and connection.",
+    footer_text: "© 2024 AnimaCorpi's World. A space for creativity and connection.",
     instagram_url: "",
     linkedin_url: ""
   });

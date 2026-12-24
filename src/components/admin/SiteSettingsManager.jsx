@@ -39,12 +39,12 @@ export default function SiteSettingsManager() {
         const pageSettings = await SiteSettings.filter({ page });
         if (page === "footer") {
           settingsData[page] = pageSettings[0] || { 
-            footer_text: "© 2024 Anamaria's World. A space for creativity and connection.",
+            footer_text: "© 2024 AnimaCorpi's World. A space for creativity and connection.",
             instagram_url: "",
             linkedin_url: ""
           };
         } else if (page === "site_name") {
-          settingsData[page] = pageSettings[0] || { site_name: "Anamaria's World" };
+          settingsData[page] = pageSettings[0] || { site_name: "AnimaCorpi's World" };
         } else if (page === "terms" || page === "guidelines") {
           settingsData[page] = pageSettings[0] || { content: "" };
         } else {

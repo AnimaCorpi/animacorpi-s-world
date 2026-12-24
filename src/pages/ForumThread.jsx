@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import RichText from "@/components/RichText";
 import { 
   ArrowLeft, 
   MessageSquare, 
@@ -352,9 +353,10 @@ export default function ForumThreadPage() {
                 />
               </div>
             )}
-            <div className="prose dark:prose-invert max-w-none mb-4">
-              <div dangerouslySetInnerHTML={{ __html: thread.content.replace(/\n/g, '<br>') }} />
-            </div>
+            <RichText
+              content={thread.content}
+              className="rich-text max-w-none mb-4 text-gray-700 dark:text-foreground leading-relaxed"
+            />
             {thread.tags && thread.tags.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {thread.tags.map((tag, index) => (
