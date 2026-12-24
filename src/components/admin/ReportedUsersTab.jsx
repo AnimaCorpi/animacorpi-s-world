@@ -8,6 +8,7 @@ import { Flag, Check, Trash2, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { format } from "date-fns";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
+import ReportResolutionModal from "./ReportResolutionModal";
 
 export default function ReportedUsersTab() {
   const [reports, setReports] = useState([]);
@@ -15,6 +16,7 @@ export default function ReportedUsersTab() {
   const [isLoading, setIsLoading] = useState(true);
   const [usersMap, setUsersMap] = useState({});
   const [deletingUser, setDeletingUser] = useState(null);
+  const [resolvingReport, setResolvingReport] = useState(null);
 
   useEffect(() => {
     loadReportsAndData();
@@ -143,10 +145,10 @@ export default function ReportedUsersTab() {
                     {report.status === "pending" && (
                       <Button
                         size="sm"
-                        onClick={() => handleResolve(report.id)}
+                        onClick={() => setResolvingReport(report)}
                         className="w-full"
                       >
-                        <Check className="w-4 h-4 mr-2" /> Mark Resolved
+                        <Check className="w-4 h-4 mr-2" /> Review & Resolve
                       </Button>
                     )}
                   </div>

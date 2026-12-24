@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Users, Search, Shield, Trash2, Calendar } from "lucide-react";
 import { format } from "date-fns";
+import { deleteUserAndContent } from "@/lib/adminUsers";
 
 export default function UserManager() {
   const [users, setUsers] = useState([]);
@@ -79,20 +80,7 @@ export default function UserManager() {
     }
 
     try {
-      // Delete user's forum threads and comments
-      const userThreads = await base44.entities.ForumThread.filter({ author_id: userId });
-      const userComments = await base44.entities.ForumComment.filter({ author_id: userId });
-      
-      for (const thread of userThreads) {
-        await base44.entities.ForumThread.delete(thread.id);
-      }
-      
-      for (const comment of userComments) {
-        await base44.entities.ForumComment.delete(comment.id);
-      }
-      
-      // Delete the user
-      await base44.entities.User.delete(userId);
+      await deleteUserAndContent(userId);
       // subscription handles the UI update
     } catch (error) {
       console.error("Error deleting user:", error);

@@ -178,12 +178,7 @@ export default function ProfileSettings() {
           return;
         }
 
-        const existingUsers = await base44.entities.User.filter({ username: profileData.username.toLowerCase() });
-        if (existingUsers.some(u => u.id !== user.id)) {
-          setError("Username already taken. Please choose another.");
-          setIsSaving(false);
-          return;
-        }
+        // Uniqueness is enforced by the backend when saving
       }
 
       const updateData = {
@@ -214,7 +209,11 @@ export default function ProfileSettings() {
       }, 2000);
       
     } catch (error) {
-      setError("Failed to update profile. Please try again.");
+      if (error.message && error.message.toLowerCase().includes('duplicate')) {
+        setError("Username already taken. Please choose another.");
+      } else {
+        setError("Failed to update profile. Please try again.");
+      }
       console.error("Error updating profile:", error);
     }
     setIsSaving(false);

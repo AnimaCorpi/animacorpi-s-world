@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { AlertCircle } from "lucide-react";
-import { addDays, addWeeks, addMonths, format } from "date-fns";
+import { addDays, format } from "date-fns";
+import { deleteUserAndContent } from "@/lib/adminUsers";
 
 export default function ReportResolutionModal({ report, user, isOpen, onClose, onResolve }) {
   const [blockPostsChecked, setBlockPostsChecked] = useState(false);
@@ -47,6 +48,10 @@ export default function ReportResolutionModal({ report, user, isOpen, onClose, o
       }
 
       await base44.entities.ReportUser.update(report.id, updateData);
+
+      if (action === "delete") {
+        await deleteUserAndContent(report.reported_user_id);
+      }
 
       // Create notification if action was taken
       if (action === "block") {
